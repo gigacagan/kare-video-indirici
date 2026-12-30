@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#f6f5f1" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Kare" />
+  <title>Kare — YouTube, Instagram ve TikTok Video İndirici</title>
+  <meta name="description" content="YouTube, Instagram ve TikTok videolarını en yüksek kalitede (4K, 2K, 1080p) veya yüksek kaliteli ses (MP3, M4A, FLAC) olarak indirin." />
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Crect x='2' y='2' width='20' height='20' rx='5' fill='%23ffffff' stroke='%23141517' stroke-width='2'/%3E%3Cpath d='M12 7v7m0 0l-3-3m3 3l3-3' stroke='%23141517' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='7.5' y1='17' x2='16.5' y2='17' stroke='%23d94322' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a href="/" class="brand" aria-label="Kare Ana Sayfa">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <rect x="3" y="3" width="18" height="18" rx="4.5" stroke="currentColor" stroke-width="2.2" />
+            <path d="M12 7.5v7m0 0l-3-3m3 3l3-3" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+            <line x1="8" y1="17" x2="16" y2="17" stroke="#d94322" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">Kare</span>
+      </a>
+
+      <div class="topbar-meta">
+        <span class="supported-inline" aria-label="Desteklenen platformlar">
+          <span>YouTube</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>Instagram</span>
+          <span class="dot" aria-hidden="true"></span>
+          <span>TikTok</span>
+        </span>
+        <span id="server-status" class="status-indicator" title="Sunucu durumu kontrol ediliyor">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="server-status-text">Kontrol ediliyor</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="main-content">
+      <section class="hero" aria-labelledby="hero-heading">
+        <h1 id="hero-heading">Videoları orijinal kalitesinde indir.</h1>
+        <p class="hero-subtitle">
+          Bağlantıyı yapıştır; en yüksek çözünürlükte video veya kayıpsız ses dosyası olarak saniyeler içinde kaydet.
+        </p>
+      </section>
+
+      <section class="search-section" aria-label="Video bağlantısı girişi">
+        <form id="analyze-form" class="url-bar" novalidate>
+          <div id="platform-badge" class="url-platform" aria-hidden="true" title="Platform algılama">
+            <svg id="platform-icon-default" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+          </div>
+
+          <label for="url-input" class="sr-only">Video bağlantısı</label>
+          <input
+            id="url-input"
+            name="url"
+            type="url"
+            inputmode="url"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="Video bağlantısını buraya yapıştır…"
+            required
+          />
+
+          <div class="url-actions">
+            <button id="clear-btn" type="button" class="icon-btn" aria-label="Bağlantıyı temizle" hidden>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18" />
+                <line x1="6" y1="6" x2="18" y2="18" />
+              </svg>
+            </button>
+            <button id="paste-btn" type="button" class="ghost-btn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span>Yapıştır</span>
+            </button>
+            <button id="analyze-btn" type="submit" class="primary-btn">
+              <span class="btn-label">İncele</span>
+              <span class="btn-spinner" aria-hidden="true"></span>
+            </button>
+          </div>
+        </form>
+
+        <div class="helper-row">
+          <span id="detected-hint" class="detected-hint">Desteklenen: YouTube Shorts, Reels, TikTok ve standart videolar</span>
+        </div>
+
+        <div id="error-banner" class="alert-banner" role="alert" hidden>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="8" x2="12" y2="12" />
+            <line x1="12" y1="16" x2="12.01" y2="16" />
+          </svg>
+          <span id="error-text"></span>
+          <button id="error-close" type="button" class="alert-close" aria-label="Hatayı kapat">&times;</button>
+        </div>
+      </section>
+
+      <section id="capabilities-strip" class="capabilities-strip" aria-label="Öne çıkan özellikler">
+        <div class="capability-item">
+          <span class="cap-value">4K · 60fps</span>
+          <span class="cap-label">Ses ve görüntü otomatik birleştirilir</span>
+        </div>
+        <div class="capability-divider" aria-hidden="true"></div>
+        <div class="capability-item">
+          <span class="cap-value">MP4 · MKV · WebM</span>
+          <span class="cap-label">Esnek konteyner ve H.264 uyumluluk seçeneği</span>
+        </div>
+        <div class="capability-divider" aria-hidden="true"></div>
+        <div class="capability-item">
+          <span class="cap-value">320 kbps · FLAC</span>
+          <span class="cap-label">Yalnızca yüksek kaliteli ses olarak dışa aktarma</span>
+        </div>
+      </section>
+
+      <section id="loading-skeleton" class="result-card skeleton-card" aria-live="polite" aria-busy="true" hidden>
+        <div class="media-overview">
+          <div class="skel skel-thumb"></div>
+          <div class="skel-meta">
+            <div class="skel skel-line short"></div>
+            <div class="skel skel-line title"></div>
+            <div class="skel skel-line medium"></div>
+          </div>
+        </div>
+        <div class="skel-divider"></div>
+        <div class="skel skel-bar"></div>
+      </section>
+
+      <section id="result-card" class="result-card" aria-live="polite" hidden>
+        <div class="media-overview">
+          <div class="thumb-frame">
+            <img id="media-thumb" src="" alt="" referrerpolicy="no-referrer" />
+            <div id="thumb-fallback" class="thumb-fallback" hidden>
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                <rect x="2" y="4" width="20" height="16" rx="2.5" />
+                <polygon points="10 9 15 12 10 15 10 9" fill="currentColor" stroke="none" />
+              </svg>
+            </div>
+            <span id="media-platform-tag" class="thumb-platform">YouTube</span>
+            <span id="media-duration" class="thumb-duration" hidden>00:00</span>
+          </div>
+
+          <div class="media-details">
+            <div class="media-kicker">
+              <span id="media-max-badge" class="quality-callout">En Yüksek: 1080p</span>
+              <span id="media-hdr-badge" class="hdr-callout" hidden>HDR</span>
+            </div>
+            <h2 id="media-title" class="media-title">Video başlığı</h2>
+            <p id="media-meta" class="media-meta"></p>
+          </div>
+        </div>
+
+        <div class="card-divider"></div>
+
+        <div id="controls-panel" class="controls-panel">
+          <div class="controls-top-row">
+            <div class="segmented" role="tablist" aria-label="İndirme türü">
+              <button id="mode-video-btn" type="button" class="seg-btn active" role="tab" aria-selected="true" data-mode="video">
+                Video
+              </button>
+              <button id="mode-audio-btn" type="button" class="seg-btn" role="tab" aria-selected="false" data-mode="audio">
+                Yalnızca Ses
+              </button>
+            </div>
+
+            <div id="container-picker" class="container-picker" aria-label="Video formatı">
+              <span class="field-mini-label">Format</span>
+              <div class="mini-seg" role="radiogroup" aria-label="Dosya formatı">
+                <button type="button" class="mini-seg-btn active" data-container="mp4" aria-checked="true">MP4</button>
+                <button type="button" class="mini-seg-btn" data-container="mkv" aria-checked="false">MKV</button>
+                <button type="button" class="mini-seg-btn" data-container="webm" aria-checked="false">WebM</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="quality-block">
+            <div class="quality-header">
+              <span id="quality-section-label" class="field-label">Kalite seçimi</span>
+              <span id="selected-size-est" class="size-est"></span>
+            </div>
+            <div id="quality-options" class="quality-grid" role="radiogroup" aria-label="Kalite seçenekleri"></div>
+          </div>
+
+          <div id="compat-row" class="compat-row">
+            <label class="checkbox-label" for="compat-h264">
+              <input id="compat-h264" type="checkbox" />
+              <span class="checkbox-box" aria-hidden="true"></span>
+              <span>Uyumlu H.264 tercih et</span>
+              <span class="compat-note">Eski TV ve QuickTime oynatıcılar için (bazı 4K akışları 1080p ile sınırlar)</span>
+            </label>
+          </div>
+
+          <div class="download-action-row">
+            <button id="download-btn" type="button" class="download-primary-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span id="download-btn-text">En Yüksek Kalitede İndir</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="progress-panel" class="progress-panel" hidden>
+          <div class="progress-top">
+            <div class="progress-status-group">
+              <span id="progress-dot" class="progress-pulse" aria-hidden="true"></span>
+              <span id="progress-stage" class="progress-stage">Hazırlanıyor…</span>
+            </div>
+            <span id="progress-percent" class="progress-percent">0%</span>
+          </div>
+
+          <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar-wrap">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+
+          <div class="progress-stats">
+            <span id="progress-bytes">Bağlantı kuruluyor</span>
+            <span id="progress-speed"></span>
+          </div>
+
+          <div id="progress-done-actions" class="done-actions" hidden>
+            <a id="save-again-link" class="download-primary-btn compact" href="#" download>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              <span id="save-again-text">Dosyayı Tekrar İndir</span>
+            </a>
+            <button id="back-to-options-btn" type="button" class="secondary-btn">Farklı Kalite Seç</button>
+            <button id="new-link-btn" type="button" class="ghost-btn">Yeni Bağlantı</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="history-section" class="history-section" aria-labelledby="history-heading" hidden>
+        <div class="history-header">
+          <h2 id="history-heading" class="history-title">Son incelenenler</h2>
+          <button id="clear-history-btn" type="button" class="text-btn">Temizle</button>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Yalnızca herkese açık ve indirme izniniz olan içerikler içindir. DRM korumalı veya gizli içerikler desteklenmez.
+      </p>
+    </footer>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
