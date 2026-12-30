@@ -3,6 +3,7 @@
 YouTube, Instagram ve TikTok videolarını en yüksek kalitede (`4K`, `2K`, `1080p`, `HDR`) veya yüksek kaliteli ses (`MP3 320/192 kbps`, `M4A`, `FLAC`) olarak indirmenizi sağlayan mobil uyumlu web uygulaması (PWA).
 
 [![Render'da Tek Tıkla Yayınla](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/gigacagan/kare-video-indirici)
+[![Google Cloud Run'da Çalıştır](https://deploy.cloud.run/button.svg)](https://deploy.cloud.run/?git_repo=https://github.com/gigacagan/kare-video-indirici)
 
 ## Özellikler
 
